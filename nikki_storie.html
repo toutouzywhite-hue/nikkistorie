@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikki_storie – Crée des séries vidéo avec l’IA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#0e0e11;--card:#15151a;--line:#272730;--txt:#fff;--mut:#a0a0aa;--lime:#ccff00;--red:#ff5a4f;--amber:#f5a524;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:rgba(14,14,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1d1d22}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;text-decoration:none}
+.brand span{color:var(--lime)}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--lime);display:grid;place-items:center}
+.logo svg{width:18px;height:18px}
+.btn{display:inline-block;border:0;border-radius:14px;background:var(--lime);color:#111;font:700 16px Inter,sans-serif;padding:13px 20px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.big{display:block;width:100%;font-size:19px;padding:19px;border-radius:18px}
+.btn.sm{padding:9px 16px;font-size:14px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section{padding:46px 0 10px}
+h1{font-size:clamp(32px,9vw,46px);line-height:1.1;margin:30px 0 14px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,7vw,34px);line-height:1.15;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--mut);font-size:18px;margin:0 0 22px}
+.note{color:var(--mut);font-size:14px;text-align:center;margin:12px 0 0}
+/* chat mock */
+.chat{margin-top:30px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:11px 15px;border-radius:16px;font-size:15px}
+.me{align-self:flex-end;background:var(--lime);color:#111;border-bottom-right-radius:4px;font-weight:500}
+.ai{align-self:flex-start;background:#22222a;border-bottom-left-radius:4px}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.sc{aspect-ratio:9/14;border-radius:12px;background:linear-gradient(160deg,#2a2d10,#17171c);border:1px solid #3a3d14;display:flex;align-items:flex-end;padding:8px;font-size:12px;color:var(--lime);font-weight:600}
+/* steps */
+.step{display:flex;gap:16px;margin:20px 0}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--lime);color:#111;font-weight:800;display:grid;place-items:center}
+.step h3{margin:0 0 3px;font-size:19px}.step p{margin:0;color:var(--mut)}
+/* features */
+.feat{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px;margin:14px 0}
+.feat h3{margin:0 0 6px;font-size:19px;color:var(--lime)}.feat p{margin:0;color:var(--mut)}
+/* pricing */
+.pro{position:relative;border:1.5px solid var(--lime);border-radius:26px;padding:34px 20px 20px;background:var(--card);margin-top:26px}
+.badge{position:absolute;top:-16px;left:18px;background:var(--lime);color:#111;font-weight:700;font-size:13px;letter-spacing:.12em;padding:8px 22px;border-radius:99px}
+.top{display:flex;justify-content:space-between;gap:12px}
+.pro h3,.plan h3{margin:0 0 6px;font-size:28px;font-weight:600}
+.sub{color:var(--mut);font-size:15px;max-width:220px}
+.price{text-align:right}
+.old{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red);font-size:18px;font-weight:600}
+.promo{background:rgba(255,90,79,.18);color:var(--red);border:1px solid var(--red);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:5px;white-space:nowrap}
+.big{color:var(--lime);font-size:clamp(32px,9vw,46px);font-weight:800;line-height:1.1;margin-top:6px}
+.per{color:var(--mut);font-size:14px}
+ul.ck{list-style:none;padding:0;margin:20px 0}
+ul.ck li{display:flex;gap:11px;margin:12px 0;color:var(--mut);font-size:16px}
+ul.ck b{color:#fff;font-weight:600}
+ul.ck svg{flex:none;width:21px;height:21px;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.plan{border:1px solid var(--line);border-radius:22px;padding:20px 16px;background:var(--card);display:flex;flex-direction:column}
+.plan h3{font-size:23px}.plan p{margin:5px 0;color:var(--mut);font-size:15px}
+.p2{font-size:clamp(25px,7vw,32px);font-weight:800;margin:12px 0 0}
+.p2 small{font-size:14px;font-weight:500;color:var(--mut)}
+.warn{color:var(--amber)!important;font-weight:600}
+.alt{margin-top:auto;border:1.5px solid #5d6012;background:#222410;color:var(--lime);border-radius:14px;padding:15px 6px;font:600 16px Inter,sans-serif;cursor:pointer}
+.alt:hover{background:#2e3114}
+.sp{height:14px}
+/* faq */
+.faq{border:1px solid var(--line);background:var(--card);border-radius:16px;margin-bottom:11px}
+.q{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;width:100%;padding:18px 20px;font-size:17px;cursor:pointer}
+.q::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
+.faq.open .q::after{content:"−"}
+.a{display:none;padding:0 20px 18px;color:var(--mut);font-size:15.5px}
+.faq.open .a{display:block}.faq.open{border-color:var(--lime)}
+.final{text-align:center;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:30px 20px;margin-top:36px}
+footer{margin-top:40px;border-top:1px solid #1d1d22;padding:26px 0 36px;color:var(--mut);font-size:14px;text-align:center}
+footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span>Nikki<span>_storie</span></a>
+  <a class="btn sm" href="#tarifs">Voir les offres</a>
+</div></header>
+
+<main class="wrap">
+  <section style="padding-top:8px">
+    <h1>Crée des séries vidéo avec tes propres personnages, sans monter.</h1>
+    <p class="lead">Tu écris ton idée dans un chat. L’IA génère les scènes et garde tes personnages d’un épisode à l’autre. Tu publies sur TikTok, YouTube Shorts ou Reels.</p>
+    <a class="btn big" href="#tarifs">Commencer à partir de 9,99 $/mois</a>
+    <p class="note">Annulation en 1 clic · Sans engagement</p>
+
+    <div class="chat" aria-label="Exemple de conversation">
+      <div class="me m">Fais l’épisode 3 : Nikki découvre un marché la nuit avec son chat.</div>
+      <div class="ai m">C’est parti ! Voici 3 scènes avec Nikki et son chat, comme dans les épisodes 1 et 2.</div>
+      <div class="scenes"><div class="sc">Scène 1</div><div class="sc">Scène 2</div><div class="sc">Scène 3</div></div>
+      <div class="me m">Change la scène 2 : il pleut.</div>
+    </div>
+  </section>
+
+  <section id="comment">
+    <h2>Comment ça marche</h2>
+    <p class="lead">De l’idée à la vidéo prête à publier, en 3 étapes.</p>
+    <div class="step"><div class="num">1</div><div><h3>Tu décris ton idée</h3><p>Écris en quelques phrases le sujet de ta vidéo et choisis tes personnages.</p></div></div>
+    <div class="step"><div class="num">2</div><div><h3>L’IA crée les scènes</h3><p>Elle écrit le script, génère les images et les voix, et assemble la vidéo.</p></div></div>
+    <div class="step"><div class="num">3</div><div><h3>Tu ajustes et tu publies</h3><p>Modifie une scène si besoin, télécharge ta vidéo et poste-la où tu veux.</p></div></div>
+  </section>
+
+  <section id="fonctions">
+    <h2>Ce que tu obtiens</h2>
+    <div class="feat"><h3>Séries</h3><p>Tes personnages gardent le même visage et le même style dans chaque épisode, pour que ton public les reconnaisse.</p></div>
+    <div class="feat"><h3>Agent IA</h3><p>Tu discutes avec lui comme dans une messagerie. Il crée tes vidéos à ta place et corrige ce que tu demandes.</p></div>
+    <div class="feat"><h3>Studio</h3><p>Tu vois ta vidéo scène par scène et tu changes le texte, l’image ou la voix d’une seule scène sans tout refaire.</p></div>
+    <div class="feat"><h3>Vidéos longues</h3><p>Jusqu’à 90 secondes avec Pro, et 120 secondes avec Ultra.</p></div>
+  </section>
+
+  <section id="tarifs">
+    <h2>Choisis ton offre</h2>
+    <p class="lead">Tous les prix sont par mois. Tu peux annuler quand tu veux.</p>
+
+    <div class="pro">
+      <div class="badge">POPULAIRE</div>
+      <div class="top">
+        <div><h3>Pro</h3><div class="sub">Tout est débloqué : Studio, Agent IA, Séries.</div></div>
+        <div class="price">
+          <div><span class="old">29,99 $US</span><span class="promo">PROMO −33 %</span></div>
+          <div class="big">19,99 $US</div><div class="per">/ mois</div>
+        </div>
+      </div>
+      <ul class="ck" id="feat"></ul>
+      <button class="btn big" data-plan="Pro">Passer au Pro</button>
+      <p class="note">Annule en 1 clic · Sans engagement</p>
+    </div>
+
+    <div class="grid">
+      <div class="plan">
+        <h3>Starter</h3><p>Pour commencer à créer des vidéos.</p>
+        <div class="p2">9,99 $US</div><p>/ mois</p>
+        <p class="warn">Sans Séries : tes personnages ne sont pas gardés d’une vidéo à l’autre.</p>
+        <button class="alt" data-plan="Starter">Passer au Starter</button>
+      </div>
+      <div class="plan">
+        <h3>Ultra</h3><p>Pour créer en grande quantité.</p>
+        <div class="p2"><small>dès </small>29,99 $US</div><p>/ mois</p>
+        <p style="margin-bottom:18px">Tout Pro, vidéos jusqu’à 120 s, générations prioritaires.</p>
+        <button class="alt" data-plan="Ultra">Passer à Ultra</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions fréquentes</h2>
+    <div id="faqs"></div>
+  </section>
+
+  <div class="final">
+    <h2>Prêt à lancer ta première série ?</h2>
+    <p class="lead">Choisis ton offre et crée ton premier épisode aujourd’hui.</p>
+    <a class="btn big" href="#tarifs">Choisir mon offre</a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 Nikki_storie</div>
+  <div style="margin-top:8px"><a href="#faq">FAQ</a><a href="#tarifs">Tarifs</a><a href="mailto:contact@nikkistorie.com">Contact</a></div>
+</div></footer>
+
+<script>
+var check='<svg viewBox="0 0 24 24" fill="none" stroke="#ccff00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+var feats=[["Séries"," : tes personnages reviennent d’un épisode à l’autre"],["Agent IA"," : tu discutes, il crée tes vidéos pour toi"],["Studio"," : ta vidéo scène par scène"],["Vidéos jusqu’à 90 s",", 3× plus longues qu’avec Starter"],["≈ 50 scènes"," par mois"]];
+document.getElementById('feat').innerHTML=feats.map(function(f){return '<li>'+check+'<span><b>'+f[0]+'</b>'+f[1]+'</span></li>'}).join('');
+var faqs=[
+["C’est quoi, une scène ?","Une scène est un court passage de ta vidéo, avec une image animée et une voix. Une vidéo est faite de plusieurs scènes."],
+["Dois-je savoir monter des vidéos ?","Non. Tu décris ton idée dans le chat, et l’IA fait le montage. Tu peux ensuite corriger scène par scène."],
+["Puis-je publier sur TikTok et YouTube ?","Oui, tu télécharges ta vidéo et tu la publies sur tes comptes. Les règles de monétisation dépendent de chaque plateforme : vérifie-les avant de publier."],
+["Je pars de zéro, sans abonnés. Est-ce que ça peut marcher ?","Tu peux commencer sans audience, mais aucun résultat n’est garanti. Publier régulièrement des séries aide à te faire connaître."],
+["Comment je paie ?","Par le lien de paiement de chaque offre. Les moyens de paiement disponibles sont affichés sur la page de paiement."],
+["Puis-je annuler ?","Oui, à tout moment, en 1 clic. L’abonnement s’arrête à la fin de la période déjà payée."]];
+document.getElementById('faqs').innerHTML=faqs.map(function(f){return '<div class="faq"><button class="q" aria-expanded="false">'+f[0]+'</button><div class="a">'+f[1]+'</div></div>'}).join('');
+document.querySelectorAll('.q').forEach(function(b){b.onclick=function(){var p=b.parentNode,o=p.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+var PAYMENT_LINKS={Starter:"",Pro:"",Ultra:""};
+document.querySelectorAll('[data-plan]').forEach(function(b){b.onclick=function(){var u=PAYMENT_LINKS[b.dataset.plan];if(u){location.href=u}else{alert("Le paiement ouvre bientôt. Reviens très vite !")}}});
+</script>
+</body>
+</html>
